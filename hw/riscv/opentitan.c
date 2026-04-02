@@ -38,7 +38,7 @@
  * lowRISC/opentitan: hw/top_earlgrey/sw/autogen/top_earlgrey_memory.h
  */
 static const MemMapEntry ibex_memmap[] = {
-    [IBEX_DEV_ROM] =            {  0x00008000,  0x8000      },
+    [IBEX_DEV_ROM] =            {  0x00020000,  0x20000     },
     [IBEX_DEV_RAM] =            {  0x10000000,  0x20000     },
     [IBEX_DEV_FLASH] =          {  0x20000000,  0x100000    },
     [IBEX_DEV_UART] =           {  0x40000000,  0x40        },

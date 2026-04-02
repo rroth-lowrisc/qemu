@@ -209,7 +209,7 @@ static const uint32_t ot_eg_pmp_addrs[] = {
     /* clang-format off */
     IBEX_PMP_ADDR(0x00000000),
     IBEX_PMP_ADDR(0x00000000),
-    IBEX_PMP_ADDR(0x000083fc), /* rgn 2 [ROM: base=0x0000_8000 sz (2KiB)] */
+    IBEX_PMP_ADDR(0x000203fc), /* rgn 2 [ROM: base=0x0002_0000 sz (2KiB)] */
     IBEX_PMP_ADDR(0x00000000),
     IBEX_PMP_ADDR(0x00000000),
     IBEX_PMP_ADDR(0x00000000),
@@ -220,7 +220,7 @@ static const uint32_t ot_eg_pmp_addrs[] = {
     IBEX_PMP_ADDR(0x40000000), /* rgn 10 [MMIO: lo=0x4000_0000] */
     IBEX_PMP_ADDR(0x42010000), /* rgn 11 [MMIO: hi=0x4201_0000] */
     IBEX_PMP_ADDR(0x00000000),
-    IBEX_PMP_ADDR(0x000107fc), /* rgn 13 [DV_ROM: base=0x0001_0000 sz (4KiB)] */
+    IBEX_PMP_ADDR(0x000207fc), /* rgn 13 [DV_ROM: base=0x0004_0000 sz (4KiB)] */
     IBEX_PMP_ADDR(0x00000000),
     IBEX_PMP_ADDR(0x00000000)
     /* clang-format on */
@@ -303,8 +303,8 @@ static const IbexDeviceDef ot_eg_soc_devices[] = {
         .type = TYPE_RISCV_CPU_LOWRISC_OPENTITAN,
         .cfg = &ot_eg_soc_hart_configure,
         .prop = IBEXDEVICEPROPDEFS(
-            IBEX_DEV_UINT_PROP("resetvec", 0x8080u),
-            IBEX_DEV_UINT_PROP("mtvec", 0x8001u),
+            IBEX_DEV_UINT_PROP("resetvec", 0x20080u),
+            IBEX_DEV_UINT_PROP("mtvec", 0x20001u),
             IBEX_DEV_UINT_PROP("dmhaltvec", PULP_DM_BASE +
                 PULP_RV_DM_ROM_BASE + PULP_RV_DM_HALT_OFFSET),
             IBEX_DEV_UINT_PROP("dmexcpvec", PULP_DM_BASE +
@@ -1044,7 +1044,7 @@ static const IbexDeviceDef ot_eg_soc_devices[] = {
         .name = "ot-rom_ctrl",
         .memmap = MEMMAPENTRIES(
             { .base = 0x411e0000u },
-            { .base = 0x00008000u }
+            { .base = 0x00020000u }
         ),
         .gpio = IBEXGPIOCONNDEFS(
             OT_EG_SOC_SIGNAL(OT_ROM_CTRL_GOOD, 0, PWRMGR, \
@@ -1058,7 +1058,7 @@ static const IbexDeviceDef ot_eg_soc_devices[] = {
         ),
         .prop = IBEXDEVICEPROPDEFS(
             IBEX_DEV_STRING_PROP("ot_id", "rom"),
-            IBEX_DEV_UINT_PROP("size", 0x8000u),
+            IBEX_DEV_UINT_PROP("size", 0x20000u),
             IBEX_DEV_UINT_PROP("kmac-app", 2u),
             /* Earlgrey-M2.5.2-RC0 */
             IBEX_DEV_STRING_PROP("nonce", "755cf00bd7432c3f"),
